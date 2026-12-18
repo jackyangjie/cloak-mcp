@@ -1,0 +1,32 @@
+{
+  "name": "cloak-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "REST and MCP service: solve Cloudflare Turnstile with CloakBrowser, and fetch static or JavaScript-rendered pages with cf_clearance",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "start:http": "./run-http.sh",
+    "dev": "tsx src/server.ts",
+    "dev:http": "xvfb-run -a tsx src/http-server.ts",
+    "smoke": "tsx src/smoke.ts",
+    "test:mcp": "tsx src/test-mcp.ts",
+    "test:http": "tsx src/test-http.ts"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.4.3",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "cloakbrowser": "^0.7.3",
+    "dotenv": "^18.0.10",
+    "fastify": "^5.12.8",
+    "playwright-core": "1.65.2",
+    "socks-proxy-agent": "^10.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}
